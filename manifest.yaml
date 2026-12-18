@@ -1,0 +1,407 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-repvit
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: THU-MIG/RepViT
+    url: https://github.com/THU-MIG/RepViT
+    license: Apache-2.0
+  - component: Training data
+    source: ImageNet-1k (non-commercial research use)
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/repvit_m0_9/model.safetensors
+    size: 22232904
+    sha256: c2dd32622df856ea7a68d6b241c1623f0e6fbec8acde381a3519cb5a5463e9cf
+  - path: conversion/assets/repvit_m0_9/repvit_m0_9.onnx
+    size: 20432222
+    sha256: 9b430b159d0b321274e77065d71389e3d4b74c3140aa1e5c8002b48ef431f100
+  - path: conversion/assets/repvit_m1_0/model.safetensors
+    size: 29519376
+    sha256: 9350ed15b205ec9d4ebcde95333e8a9ad2ddda26510a358b57b81fd8a8fde055
+  - path: conversion/assets/repvit_m1_0/repvit_m1_0.onnx
+    size: 27405247
+    sha256: bfe3ff1551b852b899e5c9a4a699808a695c922ba462a9a19d22444e23683047
+  - path: conversion/assets/repvit_m1_1/model.safetensors
+    size: 35525560
+    sha256: 071d227f69657c02d1bee8ae3317772ce7f9540af6f7865bf27e3f051e2cd160
+  - path: conversion/assets/repvit_m1_1/repvit_m1_1.onnx
+    size: 33128326
+    sha256: 6b1c11e6802e8add460fc23f3c603124046bdc6f3427509361137acb77ece0ec
+  - path: conversion/assets/repvit_m1_5/model.safetensors
+    size: 59126912
+    sha256: 222d8399b87bc23e6b57557284d9660e09ca9ec950b840a3147f865b6175838f
+  - path: conversion/assets/repvit_m1_5/repvit_m1_5.onnx
+    size: 56468075
+    sha256: 5147a89f47d1dd1f7ca1cd83abf978c81fe2d602f8dbb3e25a7f736c67b03367
+  - path: conversion/assets/repvit_m2_3/model.safetensors
+    size: 95542216
+    sha256: 14ae2ea276682bb33dfa8313abdca16ac8f8ee7cb76e95f938c431f39afd8d6f
+  - path: conversion/assets/repvit_m2_3/repvit_m2_3.onnx
+    size: 92053411
+    sha256: c35aa784af9c429cecf4028a19387011772c3c03120f8eb85cb23d88b03256a3
+  not_included: []
+tasks:
+  classify:
+  - repvit_m0_9
+  - repvit_m1_0
+  - repvit_m1_1
+  - repvit_m1_5
+  - repvit_m2_3
+models:
+  repvit_m0_9:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: repvit_m0_9-a1000
+          stage: null
+          path: model/a1000/repvit_m0_9-a1000
+          config: conversion/configs/a1000/repvit_m0_9-a1000/classify.yaml
+          benchmark: benchmarks/a1000/repvit_m0_9-a1000/classify.md
+          model_uid: 2773126504
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 6536454
+          files:
+            repvit_m0_9.ModelGraph.bin: d9d92a1fadc84e4c6e708cf1b134d8dec1428356473dddcc2985014da5f5404c
+            repvit_m0_9.ModelGraph.bin.txt: 6b8bb793600261793888db436a20c8f257d3c76ddf1bd9e888319f6d58690d42
+            repvit_m0_9.meta: 51a2e71b52d0998db936d0664e5c186a5aa0f4a1531a620784da56aff590af9c
+            repvit_m0_9.sdag.bin: c7a5c57987086816e32772e96d320db4cf96e9a2782acb961b0a209f6e5d2e40
+            weights.bin: 956866b8a1f937867070d49b2eddf2cb1e0cab0e405ee5951ff70a843a4dd973
+          board_status: supported
+      c1200:
+        parts:
+        - package: repvit_m0_9-c1200
+          stage: null
+          path: model/c1200/repvit_m0_9-c1200
+          config: conversion/configs/c1200/repvit_m0_9-c1200/classify.yaml
+          benchmark: benchmarks/c1200/repvit_m0_9-c1200/classify.md
+          model_uid: 2663537325
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 6543620
+          files:
+            repvit_m0_9.ModelGraph.bin: d9d92a1fadc84e4c6e708cf1b134d8dec1428356473dddcc2985014da5f5404c
+            repvit_m0_9.ModelGraph.bin.txt: 6b8bb793600261793888db436a20c8f257d3c76ddf1bd9e888319f6d58690d42
+            repvit_m0_9.meta: 50af9b02722d631d5b4b29b02d9d3e45c81189820e6366421d4ef1e15454b658
+            repvit_m0_9.sdag.bin: ec062a4bd57bd0b49be44b3092140b99ddbfb2e1a5c9ad068c27cf155ed9e831
+            weights.bin: 1ae5b9d21996c797809f50fd19b42c7a411331e106fdd5a03c043503b975bd1f
+          board_status: supported
+  repvit_m1_0:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: repvit_m1_0-a1000
+          stage: null
+          path: model/a1000/repvit_m1_0-a1000
+          config: conversion/configs/a1000/repvit_m1_0-a1000/classify.yaml
+          benchmark: benchmarks/a1000/repvit_m1_0-a1000/classify.md
+          model_uid: 1909691841
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 8531846
+          files:
+            repvit_m1_0.ModelGraph.bin: d9d92a1fadc84e4c6e708cf1b134d8dec1428356473dddcc2985014da5f5404c
+            repvit_m1_0.ModelGraph.bin.txt: 6b8bb793600261793888db436a20c8f257d3c76ddf1bd9e888319f6d58690d42
+            repvit_m1_0.meta: 912cae090171704e5b2731df4c36a7d157e4004f283c7edf418e4f2671fad031
+            repvit_m1_0.sdag.bin: adfdf0f59b71a4f29066c747d344b51578c058e8b1d5f9c8c7f2463e32c3a33a
+            weights.bin: fce7556d54d441a4ea37c58730a355ab9abff55a19e94e36fa73c5f00ab210a8
+          board_status: supported
+      c1200:
+        parts:
+        - package: repvit_m1_0-c1200
+          stage: null
+          path: model/c1200/repvit_m1_0-c1200
+          config: conversion/configs/c1200/repvit_m1_0-c1200/classify.yaml
+          benchmark: benchmarks/c1200/repvit_m1_0-c1200/classify.md
+          model_uid: 3874135525
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 8539013
+          files:
+            repvit_m1_0.ModelGraph.bin: d9d92a1fadc84e4c6e708cf1b134d8dec1428356473dddcc2985014da5f5404c
+            repvit_m1_0.ModelGraph.bin.txt: 6b8bb793600261793888db436a20c8f257d3c76ddf1bd9e888319f6d58690d42
+            repvit_m1_0.meta: 6c69cacd524888e6df1540dc1163d57fdf9a81ea02e5d9caf79e242e8df60b68
+            repvit_m1_0.sdag.bin: 06c7159557ecc3c0404d007f0236600d9e334c734db96629b0b06d8621622513
+            weights.bin: 98f49e71ff70cbc34a82571e0c1210d678701ca125d104fca0b3490d2ab07e3f
+          board_status: supported
+  repvit_m1_1:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: repvit_m1_1-a1000
+          stage: null
+          path: model/a1000/repvit_m1_1-a1000
+          config: conversion/configs/a1000/repvit_m1_1-a1000/classify.yaml
+          benchmark: benchmarks/a1000/repvit_m1_1-a1000/classify.md
+          model_uid: 2479041237
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 10087944
+          files:
+            repvit_m1_1.ModelGraph.bin: 480753a7322c909bfeac2c0c8c147c50f08ef056d42ef0b60b48fd42ab86b7d6
+            repvit_m1_1.ModelGraph.bin.txt: 69e102ab2d9d56829a84bce55607287d0631d5f655d78fbdc32a3f2f096e08e2
+            repvit_m1_1.meta: 58e8cef9047d494cbf9ec080f14d3e5b73fc34663b5e4fb4d1dd1bb7a7f39358
+            repvit_m1_1.sdag.bin: 26392819695b515374dc3da6e172e4d408049448fd2e289ad856aa8f928ebecc
+            weights.bin: 569e14c22d696bdbeaab506c2c5b0873e5c0b9219102c37010a82c0a733e817c
+          board_status: supported
+      c1200:
+        parts:
+        - package: repvit_m1_1-c1200
+          stage: null
+          path: model/c1200/repvit_m1_1-c1200
+          config: conversion/configs/c1200/repvit_m1_1-c1200/classify.yaml
+          benchmark: benchmarks/c1200/repvit_m1_1-c1200/classify.md
+          model_uid: 2160611759
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 10094534
+          files:
+            repvit_m1_1.ModelGraph.bin: 480753a7322c909bfeac2c0c8c147c50f08ef056d42ef0b60b48fd42ab86b7d6
+            repvit_m1_1.ModelGraph.bin.txt: 69e102ab2d9d56829a84bce55607287d0631d5f655d78fbdc32a3f2f096e08e2
+            repvit_m1_1.meta: ee911e01f6a6119d0d05e791c27a07898b8834ee71829baa23c38fc571cdfb76
+            repvit_m1_1.sdag.bin: 78c1ea3659010f1a90c0ac052f59e9575cbff040055a42409b4055f7dcb29738
+            weights.bin: b07cfce84b3d819eae25f8526bf8ae4bec36180bd2445e1b8f40b309424da938
+          board_status: supported
+  repvit_m1_5:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: repvit_m1_5-a1000
+          stage: null
+          path: model/a1000/repvit_m1_5-a1000
+          config: conversion/configs/a1000/repvit_m1_5-a1000/classify.yaml
+          benchmark: benchmarks/a1000/repvit_m1_5-a1000/classify.md
+          model_uid: 1022863624
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 17027989
+          files:
+            repvit_m1_5.ModelGraph.bin: 720d8653d892b95cdc103253a5b6901fcea643021f6b2a5ac27aeb21b209a73a
+            repvit_m1_5.ModelGraph.bin.txt: 45b9e402e3bba733d78699aa823d24f9fd9e88851ca943e4e9b037a14e1ada43
+            repvit_m1_5.meta: f0ea731b58352e9142d8202075b828177c41bed941589b7c8f8e20c9edb316b7
+            repvit_m1_5.sdag.bin: 7b6e3f188a8b98e72a481b0069ad1c23f68e25c69014216722297b73bd32d80c
+            weights.bin: 22df3b3d6d3133f4872a651155235e5302bba55a78dc4f8a04c34f4f85d8aaca
+          board_status: supported
+      c1200:
+        parts:
+        - package: repvit_m1_5-c1200
+          stage: null
+          path: model/c1200/repvit_m1_5-c1200
+          config: conversion/configs/c1200/repvit_m1_5-c1200/classify.yaml
+          benchmark: benchmarks/c1200/repvit_m1_5-c1200/classify.md
+          model_uid: 3837099341
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 17039571
+          files:
+            repvit_m1_5.ModelGraph.bin: 720d8653d892b95cdc103253a5b6901fcea643021f6b2a5ac27aeb21b209a73a
+            repvit_m1_5.ModelGraph.bin.txt: 45b9e402e3bba733d78699aa823d24f9fd9e88851ca943e4e9b037a14e1ada43
+            repvit_m1_5.meta: 76f36efacc1e8a256a4a2006251e5317930275c56ac381e9006221e3e9d6cd40
+            repvit_m1_5.sdag.bin: 50a38737a0d24a6866499dc0659168f79c6760a5dbf2ba0bb2a6a402c5cf77ff
+            weights.bin: 0ce491170cbe2bf8a067a6d3a490ce92698c0cc6f76e782ce5f7b3f9dbff5cb1
+          board_status: supported
+  repvit_m2_3:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: repvit_m2_3-a1000
+          stage: null
+          path: model/a1000/repvit_m2_3-a1000
+          config: conversion/configs/a1000/repvit_m2_3-a1000/classify.yaml
+          benchmark: benchmarks/a1000/repvit_m2_3-a1000/classify.md
+          model_uid: 2479446266
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 26548921
+          files:
+            repvit_m2_3.ModelGraph.bin: f62eaa8f8700ea595dc57aa77b27ce4b07d8f86462086a3663e2e56d47c7fca4
+            repvit_m2_3.ModelGraph.bin.txt: be620a838ba2c67d2ae708566b9c6f1169d1150ad9b5a31187b04619494fbd08
+            repvit_m2_3.meta: f274d215cb35f6f82e57964ba5d00af13e520605f1d65ab4370a5321c9c10fbf
+            repvit_m2_3.sdag.bin: ba662324c73850f0d49efce35f4449aba7980090ba4d3ad031b45dcd19378b20
+            weights.bin: cb6149158e7928582a3eb5e8dcccefccc0cfbf250470b24dac161c74167f6894
+          board_status: supported
+      c1200:
+        parts:
+        - package: repvit_m2_3-c1200
+          stage: null
+          path: model/c1200/repvit_m2_3-c1200
+          config: conversion/configs/c1200/repvit_m2_3-c1200/classify.yaml
+          benchmark: benchmarks/c1200/repvit_m2_3-c1200/classify.md
+          model_uid: 1185158992
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 224
+            - 224
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 224
+            - 3
+            - 1
+          n_outputs: 1
+          size: 26563895
+          files:
+            repvit_m2_3.ModelGraph.bin: f62eaa8f8700ea595dc57aa77b27ce4b07d8f86462086a3663e2e56d47c7fca4
+            repvit_m2_3.ModelGraph.bin.txt: be620a838ba2c67d2ae708566b9c6f1169d1150ad9b5a31187b04619494fbd08
+            repvit_m2_3.meta: f0489fa48fc5742aa74d96363389d854e4c25476a51d81571b9763f47365909f
+            repvit_m2_3.sdag.bin: 3f90bd586470d3824a96aea93dab31efad0a09d3040de87ade5fdd9465138e05
+            weights.bin: 0d30dcbc88117c1e20425453605467e15401a86fc9ed2029d5140751563e6dc0
+          board_status: supported
