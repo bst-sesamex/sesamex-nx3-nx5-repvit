@@ -32,18 +32,18 @@ bstnnx_run --config configs/c1200/repvit_m0_9-c1200/classify.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `repvit_m0_9-a1000` | [configs/a1000/repvit_m0_9-a1000/classify.yaml](configs/a1000/repvit_m0_9-a1000/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | 是 | 图像 `./calibration_images/repvit_m0_9` |
-| C1200 | `repvit_m0_9-c1200` | [configs/c1200/repvit_m0_9-c1200/classify.yaml](configs/c1200/repvit_m0_9-c1200/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | 是 | 图像 `./calibration_images/repvit_m0_9` |
-| A1000 | `repvit_m1_0-a1000` | [configs/a1000/repvit_m1_0-a1000/classify.yaml](configs/a1000/repvit_m1_0-a1000/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | 是 | 图像 `./calibration_images/repvit_m1_0` |
-| C1200 | `repvit_m1_0-c1200` | [configs/c1200/repvit_m1_0-c1200/classify.yaml](configs/c1200/repvit_m1_0-c1200/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | 是 | 图像 `./calibration_images/repvit_m1_0` |
-| A1000 | `repvit_m1_1-a1000` | [configs/a1000/repvit_m1_1-a1000/classify.yaml](configs/a1000/repvit_m1_1-a1000/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | 是 | 图像 `./calibration_images/repvit_m1_1` |
-| C1200 | `repvit_m1_1-c1200` | [configs/c1200/repvit_m1_1-c1200/classify.yaml](configs/c1200/repvit_m1_1-c1200/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | 是 | 图像 `./calibration_images/repvit_m1_1` |
-| A1000 | `repvit_m1_5-a1000` | [configs/a1000/repvit_m1_5-a1000/classify.yaml](configs/a1000/repvit_m1_5-a1000/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | 是 | 图像 `./calibration_images/repvit_m1_5` |
-| C1200 | `repvit_m1_5-c1200` | [configs/c1200/repvit_m1_5-c1200/classify.yaml](configs/c1200/repvit_m1_5-c1200/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | 是 | 图像 `./calibration_images/repvit_m1_5` |
-| A1000 | `repvit_m2_3-a1000` | [configs/a1000/repvit_m2_3-a1000/classify.yaml](configs/a1000/repvit_m2_3-a1000/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | 是 | 图像 `./calibration_images/repvit_m2_3` |
-| C1200 | `repvit_m2_3-c1200` | [configs/c1200/repvit_m2_3-c1200/classify.yaml](configs/c1200/repvit_m2_3-c1200/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | 是 | 图像 `./calibration_images/repvit_m2_3` |
+| NX-3000-D008-M | `repvit_m0_9-a1000` | [configs/a1000/repvit_m0_9-a1000/classify.yaml](configs/a1000/repvit_m0_9-a1000/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | 是 | 图像 `./calibration_images/repvit_m0_9` |
+| NX-5000-D016-M | `repvit_m0_9-c1200` | [configs/c1200/repvit_m0_9-c1200/classify.yaml](configs/c1200/repvit_m0_9-c1200/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | 是 | 图像 `./calibration_images/repvit_m0_9` |
+| NX-3000-D008-M | `repvit_m1_0-a1000` | [configs/a1000/repvit_m1_0-a1000/classify.yaml](configs/a1000/repvit_m1_0-a1000/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | 是 | 图像 `./calibration_images/repvit_m1_0` |
+| NX-5000-D016-M | `repvit_m1_0-c1200` | [configs/c1200/repvit_m1_0-c1200/classify.yaml](configs/c1200/repvit_m1_0-c1200/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | 是 | 图像 `./calibration_images/repvit_m1_0` |
+| NX-3000-D008-M | `repvit_m1_1-a1000` | [configs/a1000/repvit_m1_1-a1000/classify.yaml](configs/a1000/repvit_m1_1-a1000/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | 是 | 图像 `./calibration_images/repvit_m1_1` |
+| NX-5000-D016-M | `repvit_m1_1-c1200` | [configs/c1200/repvit_m1_1-c1200/classify.yaml](configs/c1200/repvit_m1_1-c1200/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | 是 | 图像 `./calibration_images/repvit_m1_1` |
+| NX-3000-D008-M | `repvit_m1_5-a1000` | [configs/a1000/repvit_m1_5-a1000/classify.yaml](configs/a1000/repvit_m1_5-a1000/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | 是 | 图像 `./calibration_images/repvit_m1_5` |
+| NX-5000-D016-M | `repvit_m1_5-c1200` | [configs/c1200/repvit_m1_5-c1200/classify.yaml](configs/c1200/repvit_m1_5-c1200/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | 是 | 图像 `./calibration_images/repvit_m1_5` |
+| NX-3000-D008-M | `repvit_m2_3-a1000` | [configs/a1000/repvit_m2_3-a1000/classify.yaml](configs/a1000/repvit_m2_3-a1000/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | 是 | 图像 `./calibration_images/repvit_m2_3` |
+| NX-5000-D016-M | `repvit_m2_3-c1200` | [configs/c1200/repvit_m2_3-c1200/classify.yaml](configs/c1200/repvit_m2_3-c1200/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | 是 | 图像 `./calibration_images/repvit_m2_3` |
 
 ## 输入格式
 

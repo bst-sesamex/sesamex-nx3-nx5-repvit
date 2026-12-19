@@ -32,18 +32,18 @@ Paths in the scripts and configs are relative to `conversion/`; the export scrip
 
 ## Configs
 
-| Chip | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Shipped | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `repvit_m0_9-a1000` | [configs/a1000/repvit_m0_9-a1000/classify.yaml](configs/a1000/repvit_m0_9-a1000/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | yes | images `./calibration_images/repvit_m0_9` |
-| C1200 | `repvit_m0_9-c1200` | [configs/c1200/repvit_m0_9-c1200/classify.yaml](configs/c1200/repvit_m0_9-c1200/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | yes | images `./calibration_images/repvit_m0_9` |
-| A1000 | `repvit_m1_0-a1000` | [configs/a1000/repvit_m1_0-a1000/classify.yaml](configs/a1000/repvit_m1_0-a1000/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | yes | images `./calibration_images/repvit_m1_0` |
-| C1200 | `repvit_m1_0-c1200` | [configs/c1200/repvit_m1_0-c1200/classify.yaml](configs/c1200/repvit_m1_0-c1200/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | yes | images `./calibration_images/repvit_m1_0` |
-| A1000 | `repvit_m1_1-a1000` | [configs/a1000/repvit_m1_1-a1000/classify.yaml](configs/a1000/repvit_m1_1-a1000/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | yes | images `./calibration_images/repvit_m1_1` |
-| C1200 | `repvit_m1_1-c1200` | [configs/c1200/repvit_m1_1-c1200/classify.yaml](configs/c1200/repvit_m1_1-c1200/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | yes | images `./calibration_images/repvit_m1_1` |
-| A1000 | `repvit_m1_5-a1000` | [configs/a1000/repvit_m1_5-a1000/classify.yaml](configs/a1000/repvit_m1_5-a1000/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | yes | images `./calibration_images/repvit_m1_5` |
-| C1200 | `repvit_m1_5-c1200` | [configs/c1200/repvit_m1_5-c1200/classify.yaml](configs/c1200/repvit_m1_5-c1200/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | yes | images `./calibration_images/repvit_m1_5` |
-| A1000 | `repvit_m2_3-a1000` | [configs/a1000/repvit_m2_3-a1000/classify.yaml](configs/a1000/repvit_m2_3-a1000/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | yes | images `./calibration_images/repvit_m2_3` |
-| C1200 | `repvit_m2_3-c1200` | [configs/c1200/repvit_m2_3-c1200/classify.yaml](configs/c1200/repvit_m2_3-c1200/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | yes | images `./calibration_images/repvit_m2_3` |
+| NX-3000-D008-M | `repvit_m0_9-a1000` | [configs/a1000/repvit_m0_9-a1000/classify.yaml](configs/a1000/repvit_m0_9-a1000/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | yes | images `./calibration_images/repvit_m0_9` |
+| NX-5000-D016-M | `repvit_m0_9-c1200` | [configs/c1200/repvit_m0_9-c1200/classify.yaml](configs/c1200/repvit_m0_9-c1200/classify.yaml) | `./assets/repvit_m0_9/repvit_m0_9.onnx` | yes | images `./calibration_images/repvit_m0_9` |
+| NX-3000-D008-M | `repvit_m1_0-a1000` | [configs/a1000/repvit_m1_0-a1000/classify.yaml](configs/a1000/repvit_m1_0-a1000/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | yes | images `./calibration_images/repvit_m1_0` |
+| NX-5000-D016-M | `repvit_m1_0-c1200` | [configs/c1200/repvit_m1_0-c1200/classify.yaml](configs/c1200/repvit_m1_0-c1200/classify.yaml) | `./assets/repvit_m1_0/repvit_m1_0.onnx` | yes | images `./calibration_images/repvit_m1_0` |
+| NX-3000-D008-M | `repvit_m1_1-a1000` | [configs/a1000/repvit_m1_1-a1000/classify.yaml](configs/a1000/repvit_m1_1-a1000/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | yes | images `./calibration_images/repvit_m1_1` |
+| NX-5000-D016-M | `repvit_m1_1-c1200` | [configs/c1200/repvit_m1_1-c1200/classify.yaml](configs/c1200/repvit_m1_1-c1200/classify.yaml) | `./assets/repvit_m1_1/repvit_m1_1.onnx` | yes | images `./calibration_images/repvit_m1_1` |
+| NX-3000-D008-M | `repvit_m1_5-a1000` | [configs/a1000/repvit_m1_5-a1000/classify.yaml](configs/a1000/repvit_m1_5-a1000/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | yes | images `./calibration_images/repvit_m1_5` |
+| NX-5000-D016-M | `repvit_m1_5-c1200` | [configs/c1200/repvit_m1_5-c1200/classify.yaml](configs/c1200/repvit_m1_5-c1200/classify.yaml) | `./assets/repvit_m1_5/repvit_m1_5.onnx` | yes | images `./calibration_images/repvit_m1_5` |
+| NX-3000-D008-M | `repvit_m2_3-a1000` | [configs/a1000/repvit_m2_3-a1000/classify.yaml](configs/a1000/repvit_m2_3-a1000/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | yes | images `./calibration_images/repvit_m2_3` |
+| NX-5000-D016-M | `repvit_m2_3-c1200` | [configs/c1200/repvit_m2_3-c1200/classify.yaml](configs/c1200/repvit_m2_3-c1200/classify.yaml) | `./assets/repvit_m2_3/repvit_m2_3.onnx` | yes | images `./calibration_images/repvit_m2_3` |
 
 ## Input format
 
